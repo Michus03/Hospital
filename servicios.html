@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Hospital Salud+</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2 class="logo">Salud+</h2>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="doctores.html">Doctores</a>
+        <a href="citas.html">Citas</a>
+        <a href="expediente.html">Expediente</a>
+    </nav>
+</header>
+
+<section class="contenedor">
+    <h2>Servicios Médicos</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Urgencias</h3>
+        <p>Atención médica inmediata para situaciones críticas.</p>
+        
+        <ul>
+            <li>Atención 24/7</li>
+            <li>Ambulancia disponible</li>
+            <li>Personal altamente capacitado</li>
+        </ul>
+
+        <span class="info">Disponible todo el día</span>
+
+        <button onclick="abrirModal('modal1')">Ver más</button>
+    </div>
+
+    <div class="card">
+        <h3>Laboratorio</h3>
+        <p>Estudios clínicos con resultados rápidos y confiables.</p>
+
+        <ul>
+            <li>Análisis de sangre</li>
+            <li>Pruebas COVID y generales</li>
+            <li>Resultados en línea</li>
+        </ul>
+
+        <span class="info">Lunes a sábado</span>
+
+        <button onclick="abrirModal('modal2')">Ver más</button>
+    </div>
+
+    <div class="card">
+        <h3>Radiología</h3>
+        <p>Diagnóstico por imagen con tecnología avanzada.</p>
+
+        <ul>
+            <li>Rayos X</li>
+            <li>Tomografías</li>
+            <li>Ultrasonidos</li>
+        </ul>
+
+        <span class="info">Atención especializada</span>
+
+        <button onclick="abrirModal('modal3')">Ver más</button>
+    </div>
+
+    <div class="card">
+        <h3>Cirugía</h3>
+        <p>Procedimientos quirúrgicos seguros y modernos.</p>
+
+        <ul>
+            <li>Cirugía general</li>
+            <li>Quirófanos equipados</li>
+            <li>Recuperación supervisada</li>
+        </ul>
+
+        <span class="info">Citas programadas</span>
+
+        <button onclick="abrirModal('modal4')">Ver más</button>
+    </div>
+
+    <div class="card">
+        <h3>Pediatría</h3>
+        <p>Atención integral para niños y adolescentes.</p>
+
+        <ul>
+            <li>Consultas infantiles</li>
+            <li>Vacunación</li>
+            <li>Control de crecimiento</li>
+        </ul>
+
+        <span class="info">Especialistas certificados</span>
+
+        <button onclick="abrirModal('modal5')">Ver más</button>
+    </div>
+
+    <div class="card">
+        <h3>Cardiología</h3>
+        <p>Diagnóstico y tratamiento del corazón.</p>
+
+        <ul>
+            <li>Electrocardiogramas</li>
+            <li>Chequeos cardíacos</li>
+            <li>Prevención de enfermedades</li>
+        </ul>
+
+        <span class="info">Alta especialidad</span>
+
+        <button onclick="abrirModal('modal6')">Ver más</button>
+    </div>
+
+</div>
+</section>
+
+<!-- MODALES -->
+
+<div id="modal1" class="modal">
+  <div class="modal-contenido">
+    <span onclick="cerrarModal('modal1')">&times;</span>
+    <img src="img/urgencias">
+    <h2>Urgencias</h2>
+    <p>Servicio 24/7 con atención inmediata para emergencias médicas graves.</p>
+  </div>
+</div>
+
+<div id="modal2" class="modal">
+  <div class="modal-contenido">
+    <span onclick="cerrarModal('modal2')">&times;</span>
+        <img src="img/laboratorio">
+    <h2>Laboratorio</h2>
+    <p>Análisis clínicos avanzados con tecnología moderna.</p>
+  </div>
+</div>
+
+<div id="modal3" class="modal">
+  <div class="modal-contenido">
+    <span onclick="cerrarModal('modal3')">&times;</span>
+        <img src="img/radiologia">
+    <h2>Radiología</h2>
+    <p>Estudios por imagen como rayos X y tomografías.</p>
+  </div>
+</div>
+
+<div id="modal4" class="modal">
+  <div class="modal-contenido">
+    <span onclick="cerrarModal('modal4')">&times;</span>
+        <img src="img/cirugia">
+    <h2>Cirugía</h2>
+    <p>Procedimientos quirúrgicos con tecnología avanzada.</p>
+  </div>
+</div>
+
+<div id="modal5" class="modal">
+  <div class="modal-contenido">
+    <span onclick="cerrarModal('modal5')">&times;</span>
+        <img src="img/pediatria">
+    <h2>Pediatría</h2>
+    <p>Atención integral para la salud infantil.</p>
+  </div>
+</div>
+
+<div id="modal6" class="modal">
+  <div class="modal-contenido">
+    <span onclick="cerrarModal('modal6')">&times;</span>
+        <img src="img/cardiologia">
+    <h2>Cardiología</h2>
+    <p>Tratamiento especializado del sistema cardiovascular.</p>
+  </div>
+</div>
+
+<script>
+function abrirModal(id){
+    document.getElementById(id).style.display = "flex";
+}
+
+function cerrarModal(id){
+    document.getElementById(id).style.display = "none";
+}
+
+window.onclick = function(e){
+    let modales = document.querySelectorAll('.modal');
+    modales.forEach(modal => {
+        if(e.target === modal){
+            modal.style.display = "none";
+        }
+    });
+}
+</script>
+
+<footer>
+    <p>© 2026 Hospital Salud+</p>
+</footer>
+
+</body>
+</html>

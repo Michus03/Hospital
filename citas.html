@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citas - Hospital Salud+</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2 class="logo">Salud+</h2>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="doctores.html">Doctores</a>
+        <a href="citas.html">Citas</a>
+        <a href="expediente.html">Expediente</a>
+    </nav>
+</header>
+
+<section class="contenedor contacto">
+    <h2>Agendar Cita</h2>
+
+    <div class="card-cita">
+        <form id="formCita">
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo" required>
+            
+            <input type="date" required>
+            <input type="time" required>
+
+            <select required>
+                <option value="">Selecciona un servicio</option>
+                <option>Urgencias</option>
+                <option>Laboratorio</option>
+                <option>Radiología</option>
+                <option>Cirugía</option>
+                <option>Pediatria</option>
+                <option>Cardiologia</option>
+            </select>
+
+            <!-- Nuevo campo -->
+            <textarea placeholder="Motivo de la cita" rows="4" required></textarea>
+
+            <button type="submit">Agendar cita</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Hospital Salud+</p>
+</footer>
+<script>
+const form = document.getElementById("formCita");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        nombre: form[0].value,
+        correo: form[1].value,
+        fecha: form[2].value,
+        hora: form[3].value,
+        servicio: form[4].value,
+        motivo_cita: form[5].value,
+    };
+
+    try {
+        await fetch("https://script.google.com/macros/s/AKfycby96e38xXUqH0VU1eakKXo88tS3CUUewgjVzfUmenEXXn9YVD0gHSkZ75jUknNfF6GJUw/exec", {
+            method: "POST",
+            body: JSON.stringify(data)
+        });
+
+        alert("Cita guardada correctamente");
+        form.reset();
+
+    } catch (error) {
+        alert("Error al guardar");
+        console.error(error);
+    }
+});
+</script>
+
+
+</body>
+</html>

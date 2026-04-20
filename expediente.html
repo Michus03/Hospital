@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expediente - Hospital Salud+</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2 class="logo">Salud+</h2>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="doctores.html">Doctores</a>
+        <a href="citas.html">Citas</a>
+        <a href="expediente.html">Expediente</a>
+    </nav>
+</header>
+
+<section class="contenedor contacto">
+    <h2>Expediente Clínico</h2>
+
+    <div class="card-expediente">
+        <form id="formExpediente">
+
+            <input type="text" placeholder="Nombre completo" required>
+
+            <div class="fila">
+                <input type="number" placeholder="Edad" required>
+                <input type="text" placeholder="Sexo">
+            </div>
+
+            <div class="fila">
+                <input type="text" placeholder="Peso (kg)">
+                <input type="text" placeholder="Altura (cm)">
+            </div>
+
+            <input type="text" placeholder="Tipo de sangre">
+            <input type="text" placeholder="Dirección">
+
+            <textarea placeholder="Alergias" rows="2"></textarea>
+            <textarea placeholder="Historial médico" rows="4"></textarea>
+
+            <button type="submit">Guardar expediente</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Hospital Salud+</p>
+</footer>
+<script>
+const form = document.getElementById("formExpediente");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        nombre: form[0].value,
+        edad: form[1].value,
+        sexo: form[2].value,
+        peso: form[3].value,
+        altura: form[4].value,
+        tipo_sangre: form[5].value,
+        direccion: form[6].value,
+        alergias: form[7].value,
+        historial: form[8].value
+    };
+
+    try {
+        await fetch("https://script.google.com/macros/s/AKfycbxPpmyN0Tmj1MLbTIIb_Irb-j3knfpr4yiW6oNW7dDSaeu-J4ZPpZnn2yB1Whw_JTsN/exec", {
+            method: "POST",
+            body: JSON.stringify(data)
+        });
+
+        alert("Expediente guardado correctamente");
+        form.reset();
+
+    } catch (error) {
+        alert("Error al guardar");
+        console.error(error);
+    }
+});
+</script>
+
+</body>
+</html>

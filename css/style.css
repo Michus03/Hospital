@@ -1,0 +1,522 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 50px;
+    background:#0a2a43;
+    color:white;
+    z-index:1000;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.logo{
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+        url("https://elceo.com/wp-content/uploads/2025/09/Hospitales_en_Mexico.jpg") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding-top:60px;
+}
+
+/* TEXTO HERO */
+.hero-text h1{
+    font-size:clamp(32px, 5vw, 70px);
+}
+
+.hero-text p{
+    font-size:clamp(16px, 2vw, 22px);
+}
+
+/* BOTON HERO */
+.hero button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:#00b4d8;
+    color:white;
+    cursor:pointer;
+    border-radius:50px;
+}
+
+.hero button:hover{
+    background:#0096c7;
+    transform:scale(1.05);
+    transition:0.3s;
+}
+
+/* CONTENEDORES */
+.contenedor{
+    padding:80px 60px;
+    width:100%;
+}
+
+/* CENTRADO REAL DEL CONTENIDO */
+.historia-grid,
+.cards,
+form{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* COLORES SUAVES */
+.historia{
+    background:#f5f9ff;
+}
+
+.mision-vision{
+    background:#eaf4f8;
+}
+
+.especialidades{
+    background:#f5f9ff;
+}
+
+.contacto{
+    background:#eaf4f8;
+}
+
+/* TITULOS */
+.contenedor h2{
+    text-align:center;
+    font-size:32px;
+    color:#0a2a43;
+    margin-bottom:50px;
+    position:relative;
+}
+
+.contenedor h2::after{
+    content:"";
+    display:block;
+    width:80px;
+    height:3px;
+    background:#00b4d8;
+    margin:10px auto 0;
+    border-radius:5px;
+}
+
+/* HISTORIA */
+.historia-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr; /* mitades iguales */
+    gap:60px;
+    align-items:center;
+}
+
+.historia-texto p{
+    text-align:justify;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.historia-imagen{
+    display:flex;
+    justify-content:center;
+}
+
+.historia-imagen img{
+    width:200%;
+    height:200%; /* 👈 iguala altura */
+    max-height:350px; /* controla proporción */
+    object-fit:cover; /* recorta sin deformar */
+
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.historia-imagen img:hover{
+    transform:scale(1.05);
+    filter:brightness(1.1);
+}
+
+/* CARDS (MEJORADO) */
+.cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:40px; /* separación entre cards */
+    max-width:1200px;
+    margin:auto;
+}
+
+/* GLASS EFFECT SUAVE */
+.card{
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding:30px;
+    border-radius:18px;
+
+    box-shadow:0 6px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+.card h3{
+    text-align:center;
+    margin-bottom:15px;
+    color:#0a2a43;
+}
+
+/* HOVER MÁS SUAVE */
+.card:hover{
+    transform:translateY(-10px);
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow:0 12px 30px rgba(0,0,0,0.12);
+}
+
+.card p{
+    text-align:justify;
+    line-height:1.6;
+}
+.card i{
+    font-size:40px;
+    color:#00b4d8;
+    display:block;
+    text-align:center;
+    margin-bottom:15px;
+}
+/* FORMULARIO */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px; /* separación uniforme */
+    width:100%;
+    max-width:100%; /* más equilibrado */
+    margin:auto;
+}
+form input,
+form textarea{
+    padding:12px 15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+/* EFECTO AL HACER CLICK */
+form input:focus,
+form textarea:focus{
+    border-color:#00b4d8;
+    box-shadow:0 0 8px rgba(0,180,216,0.3);
+}
+form button{
+    padding:12px;
+    background:#0a2a43;
+    color:white;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+form button:hover{
+    background:#0077b6;
+    transform:scale(1.05);
+}
+.contacto-card{
+    width:100%;
+    max-width:500px; /* más balanceado con las cards */
+    margin:30px auto;
+
+    padding:35px;
+    border-radius:20px;
+
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+.contacto-card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+.contacto{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+/* FOOTER */
+footer{
+    background:#0a2a43;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal-contenido{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    position:relative;
+    animation:fadeIn 0.3s ease;
+}
+
+/* ===== MODAL ===== */
+.modal-contenido{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    position:relative;
+    animation:fadeIn 0.3s ease;
+}
+
+/* ⚠️ ESTA ES LA IMPORTANTE */
+.modal-contenido img{
+    width:120px;
+    height:120px;
+    object-fit:contain; /* 🔥 clave */
+    display:block;
+    margin:0 auto 15px;
+    background:#f1f7fb;
+    padding:12px;
+    border-radius:50%;
+}
+
+/* BOTON CERRAR */
+.modal-contenido span{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* ANIMACION */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+.card button{
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    background:#00b4d8;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+    transition:0.3s;
+}
+
+.card button:hover{
+    background:#0096c7;
+    transform:scale(1.05);
+}
+
+/* Hace que el contenido crezca */
+.contenedor{
+    flex:1;
+}
+
+/* LISTA DENTRO DE CARDS */
+.card ul{
+    text-align:left;
+    margin:15px 0;
+    padding-left:20px;
+}
+
+.card ul li{
+    margin-bottom:5px;
+    font-size:14px;
+}
+
+/* TEXTO EXTRA */
+.card .info{
+    display:block;
+    font-size:13px;
+    color:#0077b6;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+.titulo-especialidad{
+    font-size:24px;
+    color:#0a2a43;
+    margin:60px auto 30px; /* 👈 más espacio arriba y abajo */
+    max-width:1200px;
+}
+/* CARD COMPLETA CENTRADA */
+.card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;   /* 👈 centra horizontal */
+    justify-content:center;
+    text-align:center;    /* 👈 centra texto */
+}
+
+/* IMAGEN */
+.card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+/* TITULO */
+.card h4{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+/* TEXTO */
+.card p{
+    text-align:center;
+    max-width:250px; /* 👈 evita que el texto se vea muy ancho */
+}
+.contenedor.contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    margin-top: 62px;
+}
+
+.card-cita {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px; /* 🔥 clave para proporción */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card-cita form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Inputs más grandes y cómodos */
+.card-cita input,
+.card-cita select,
+.card-cita textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* Fecha y hora en una fila */
+.fila {
+    display: flex;
+    gap: 15px;
+}
+
+.fila input {
+    flex: 1;
+}
+
+/* Botón más ancho */
+.card-cita button {
+    background: #0d2b45;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.card-cita button:hover {
+    background: #164a6b;
+}
+.card-expediente {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 750px; /* 🔥 un poco más ancho que citas */
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card-expediente form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card-expediente input,
+.card-expediente textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* filas dobles */
+.fila {
+    display: flex;
+    gap: 15px;
+}
+
+.fila input {
+    flex: 1;
+}
+
+/* botón */
+.card-expediente button {
+    background: #0d2b45;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.card-expediente button:hover {
+    background: #164a6b;
+}
